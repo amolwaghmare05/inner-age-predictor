@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnerAge - AI-Powered Biological Age Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Landing/Onboarding Page -->
+    <div id="landing-page" class="landing-page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-dna"></i>
+                <span>InnerAge</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="scrollToAssessment()">Take Assessment</button>
+                <button class="btn-primary" onclick="showDemo()">View Demo</button>
+            </div>
+        </nav>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-sparkles"></i>
+                        <span>AI-Powered Health Analytics</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Discover Your
+                        <span class="highlight">Biological Age</span>
+                        Through Lifestyle Analysis
+                    </h1>
+                    <p class="hero-description">
+                        Our advanced machine learning algorithm analyzes 12 key lifestyle factors to predict your inner age. 
+                        Gain insights into how your daily choices impact your biological aging process and receive 
+                        personalized recommendations for healthier living.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Data Points Analyzed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">89%</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Lifestyle Factors</div>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-large" onclick="startAssessment()">
+                            <i class="fas fa-rocket"></i>
+                            Start Assessment
+                        </button>
+                        <button class="btn-ghost" onclick="learnMore()">
+                            <i class="fas fa-info-circle"></i>
+                            How It Works
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-heart-pulse"></i>
+                        <span>Heart Health</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-brain"></i>
+                        <span>Mental Wellness</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-leaf"></i>
+                        <span>Lifestyle</span>
+                    </div>
+                    <div class="age-display-demo">
+                        <div class="age-circle">
+                            <span class="age-number">28</span>
+                            <span class="age-label">Inner Age</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="section-header">
+                <h2>Comprehensive Health Analysis</h2>
+                <p>Our AI evaluates multiple dimensions of your lifestyle to provide accurate biological age predictions</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-delay="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Sleep Quality</h3>
+                    <p>Analyzes your sleep patterns and duration to assess recovery and cellular repair processes</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Physical Activity</h3>
+                    <p>Evaluates exercise frequency and intensity to determine cardiovascular health impact</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Nutrition</h3>
+                    <p>Assesses diet quality and hydration levels for their anti-inflammatory effects</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Mental Health</h3>
+                    <p>Considers stress levels and mental wellness for their impact on cellular aging</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Discover Your Inner Age?</h2>
+                <p>Take our comprehensive 5-minute assessment and unlock insights into your biological aging process</p>
+                <button class="btn-primary btn-large" onclick="startAssessment()">
+                    <i class="fas fa-chart-line"></i>
+                    Begin Assessment
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Assessment Application -->
+    <div id="assessment-app" class="assessment-app" style="display: none;">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="brand">
+                    <i class="fas fa-dna"></i>
+                    <span>InnerAge Assessment</span>
+                </div>
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">Step 1 of 6</span>
+                </div>
+                <button class="btn-ghost btn-small" onclick="backToLanding()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="assessment-container">
+                <div class="assessment-intro">
+                    <h1>Lifestyle Health Assessment</h1>
+                    <p class="intro-text">We'll analyze 12 key factors that influence biological aging. Please provide accurate information for the most precise results.</p>
+                </div>
+                
+                <form id="prediction-form" class="assessment-form">
+                    <!-- Step 1: Basic Information -->
+                    <div class="form-step active" data-step="1">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="step-info">
+                                <h2>Basic Information</h2>
+                                <p>Let's start with some basic health metrics</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="actual_age">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Current Age
+                                </label>
+                                <input type="number" id="actual_age" name="actual_age" min="1" max="120" required>
+                                <span class="input-help">Your chronological age in years</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="bmi">
+                                    <i class="fas fa-weight"></i>
+                                    Body Mass Index (BMI)
+                                </label>
+                                <div class="input-with-action">
+                                    <input type="number" id="bmi" name="bmi" step="0.1" min="10" max="50" required>
+                                    <button type="button" class="input-action-btn" onclick="calculateBMI()">
+                                        <i class="fas fa-calculator"></i>
+                                    </button>
+                                </div>
+                                <span class="input-help">We'll help you calculate this if needed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn-primary" onclick="nextStep()">
+                                Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Sleep and Rest -->
+                    <div class="form-step" data-step="2">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="step-info">
+                                <h2>Sleep & Recovery</h2>
+                                <p>Sleep is crucial for cellular repair and healthy aging</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="sleep_hours">
+                                    <i class="fas fa-moon"></i>
+                                    Average Sleep Hours per Night
+                                </label>
+                                <input type="number" id="sleep_hours" name="sleep_hours" step="0.5" min="1" max="24" required>
+                                <span class="input-help">How many hours do you typically sleep each night?</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="screen_time">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    Daily Screen Time (hours)
+                                </label>
+                                <input type="number" id="screen_time" name="screen_time" step="0.5" min="0" max="24" required>
+                                <span class="input-help">Include TV, computer, phone, and tablet usage</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn-secondary" onclick="previousStep()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">
+                                Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Physical Activity -->
+                    <div class="form-step" data-step="3">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <div class="step-info">
+                                <h2>Physical Activity</h2>
+                                <p>Regular exercise is one of the best anti-aging interventions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="exercise_frequency">
+                                    <i class="fas fa-dumbbell"></i>
+                                    Exercise Frequency
+                                </label>
+                                <select id="exercise_frequency" name="exercise_frequency" required>
+                                    <option value="">Select frequency</option>
+                                    <option value="daily">Daily (7 times/week)</option>
+                                    <option value="weekly">Weekly (3-6 times/week)</option>
+                                    <option value="rarely">Rarely (0-2 times/week)</option>
+                                </select>
+                                <span class="input-help">How often do you engage in physical exercise?</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn-secondary" onclick="previousStep()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">
+                                Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Nutrition -->
+                    <div class="form-step" data-step="4">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <div class="step-info">
+                                <h2>Diet & Nutrition</h2>
+                                <p>Nutrition has a profound impact on cellular aging</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="diet_quality">
+                                    <i class="fas fa-leaf"></i>
+                                    Diet Quality (1-5 scale)
+                                </label>
+                                <select id="diet_quality" name="diet_quality" required>
+                                    <option value="">Select quality</option>
+                                    <option value="1">1 - Very Poor (mostly processed foods)</option>
+                                    <option value="2">2 - Poor (limited variety)</option>
+                                    <option value="3">3 - Average (mixed diet)</option>
+                                    <option value="4">4 - Good (mostly healthy foods)</option>
+                                    <option value="5">5 - Excellent (very healthy, balanced)</option>
+                                </select>
+                                <span class="input-help">Rate the overall quality of your diet</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="water_intake">
+                                    <i class="fas fa-tint"></i>
+                                    Daily Water Intake (liters)
+                                </label>
+                                <input type="number" id="water_intake" name="water_intake" step="0.1" min="0" max="10" required>
+                                <span class="input-help">How much water do you drink per day?</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn-secondary" onclick="previousStep()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">
+                                Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Lifestyle Habits -->
+                    <div class="form-step" data-step="5">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-smoking-ban"></i>
+                            </div>
+                            <div class="step-info">
+                                <h2>Lifestyle Habits</h2>
+                                <p>These habits significantly impact your biological aging</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="smoking">
+                                    <i class="fas fa-smoking-ban"></i>
+                                    Do you smoke?
+                                </label>
+                                <select id="smoking" name="smoking" required>
+                                    <option value="">Select option</option>
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                                <span class="input-help">Include cigarettes, cigars, pipes, or vaping</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="alcohol">
+                                    <i class="fas fa-wine-glass"></i>
+                                    Alcohol Consumption
+                                </label>
+                                <select id="alcohol" name="alcohol" required>
+                                    <option value="">Select frequency</option>
+                                    <option value="never">Never</option>
+                                    <option value="occasionally">Occasionally (1-2 times/week)</option>
+                                    <option value="regularly">Regularly (3+ times/week)</option>
+                                </select>
+                                <span class="input-help">How often do you consume alcoholic beverages?</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn-secondary" onclick="previousStep()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">
+                                Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Mental Health & Medical -->
+                    <div class="form-step" data-step="6">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="step-info">
+                                <h2>Mental Health & Medical</h2>
+                                <p>Final assessment of mental wellness and health conditions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="stress_level">
+                                    <i class="fas fa-heart-pulse"></i>
+                                    Stress Level (1-5 scale)
+                                </label>
+                                <select id="stress_level" name="stress_level" required>
+                                    <option value="">Select level</option>
+                                    <option value="1">1 - Very Low (rarely stressed)</option>
+                                    <option value="2">2 - Low (occasionally stressed)</option>
+                                    <option value="3">3 - Moderate (sometimes stressed)</option>
+                                    <option value="4">4 - High (often stressed)</option>
+                                    <option value="5">5 - Very High (constantly stressed)</option>
+                                </select>
+                                <span class="input-help">Rate your average daily stress level</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="mental_health">
+                                    <i class="fas fa-smile"></i>
+                                    Mental Health Status (1-5 scale)
+                                </label>
+                                <select id="mental_health" name="mental_health" required>
+                                    <option value="">Select status</option>
+                                    <option value="1">1 - Poor (depression, anxiety issues)</option>
+                                    <option value="2">2 - Below Average (some concerns)</option>
+                                    <option value="3">3 - Average (occasional ups and downs)</option>
+                                    <option value="4">4 - Good (generally positive)</option>
+                                    <option value="5">5 - Excellent (very positive, resilient)</option>
+                                </select>
+                                <span class="input-help">Rate your overall mental well-being</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="existing_diseases">
+                                    <i class="fas fa-stethoscope"></i>
+                                    Chronic Health Conditions
+                                </label>
+                                <div class="multi-select-container">
+                                    <div class="multi-select-header" onclick="toggleDiseaseDropdown()">
+                                        <span id="disease-display">Select conditions (if any)</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div id="disease-dropdown" class="multi-select-dropdown">
+                                        <div class="disease-search">
+                                            <input type="text" id="disease-search" placeholder="Search conditions..." onkeyup="filterDiseases()">
+                                        </div>
+                                        <div class="disease-options">
+                                            <!-- Cardiovascular -->
+                                            <div class="disease-category">
+                                                <h4>Cardiovascular</h4>
+                                                <label><input type="checkbox" value="heart_disease"> Heart Disease</label>
+                                                <label><input type="checkbox" value="hypertension"> High Blood Pressure</label>
+                                                <label><input type="checkbox" value="atrial_fibrillation"> Atrial Fibrillation</label>
+                                                <label><input type="checkbox" value="coronary_artery_disease"> Coronary Artery Disease</label>
+                                                <label><input type="checkbox" value="heart_failure"> Heart Failure</label>
+                                            </div>
+                                            
+                                            <!-- Metabolic -->
+                                            <div class="disease-category">
+                                                <h4>Metabolic & Endocrine</h4>
+                                                <label><input type="checkbox" value="diabetes_type1"> Type 1 Diabetes</label>
+                                                <label><input type="checkbox" value="diabetes_type2"> Type 2 Diabetes</label>
+                                                <label><input type="checkbox" value="pre_diabetes"> Pre-diabetes</label>
+                                                <label><input type="checkbox" value="thyroid_disorder"> Thyroid Disorder</label>
+                                                <label><input type="checkbox" value="metabolic_syndrome"> Metabolic Syndrome</label>
+                                                <label><input type="checkbox" value="obesity"> Obesity</label>
+                                            </div>
+                                            
+                                            <!-- Respiratory -->
+                                            <div class="disease-category">
+                                                <h4>Respiratory</h4>
+                                                <label><input type="checkbox" value="asthma"> Asthma</label>
+                                                <label><input type="checkbox" value="copd"> COPD</label>
+                                                <label><input type="checkbox" value="sleep_apnea"> Sleep Apnea</label>
+                                                <label><input type="checkbox" value="chronic_bronchitis"> Chronic Bronchitis</label>
+                                            </div>
+                                            
+                                            <!-- Musculoskeletal -->
+                                            <div class="disease-category">
+                                                <h4>Musculoskeletal</h4>
+                                                <label><input type="checkbox" value="arthritis_rheumatoid"> Rheumatoid Arthritis</label>
+                                                <label><input type="checkbox" value="arthritis_osteo"> Osteoarthritis</label>
+                                                <label><input type="checkbox" value="osteoporosis"> Osteoporosis</label>
+                                                <label><input type="checkbox" value="fibromyalgia"> Fibromyalgia</label>
+                                                <label><input type="checkbox" value="back_pain_chronic"> Chronic Back Pain</label>
+                                            </div>
+                                            
+                                            <!-- Neurological -->
+                                            <div class="disease-category">
+                                                <h4>Neurological</h4>
+                                                <label><input type="checkbox" value="migraine"> Chronic Migraines</label>
+                                                <label><input type="checkbox" value="epilepsy"> Epilepsy</label>
+                                                <label><input type="checkbox" value="multiple_sclerosis"> Multiple Sclerosis</label>
+                                                <label><input type="checkbox" value="parkinsons"> Parkinson's Disease</label>
+                                                <label><input type="checkbox" value="neuropathy"> Neuropathy</label>
+                                            </div>
+                                            
+                                            <!-- Mental Health -->
+                                            <div class="disease-category">
+                                                <h4>Mental Health</h4>
+                                                <label><input type="checkbox" value="depression"> Depression</label>
+                                                <label><input type="checkbox" value="anxiety_disorder"> Anxiety Disorder</label>
+                                                <label><input type="checkbox" value="bipolar_disorder"> Bipolar Disorder</label>
+                                                <label><input type="checkbox" value="ptsd"> PTSD</label>
+                                                <label><input type="checkbox" value="adhd"> ADHD</label>
+                                            </div>
+                                            
+                                            <!-- Gastrointestinal -->
+                                            <div class="disease-category">
+                                                <h4>Gastrointestinal</h4>
+                                                <label><input type="checkbox" value="ibs"> Irritable Bowel Syndrome</label>
+                                                <label><input type="checkbox" value="crohns"> Crohn's Disease</label>
+                                                <label><input type="checkbox" value="ulcerative_colitis"> Ulcerative Colitis</label>
+                                                <label><input type="checkbox" value="gerd"> GERD</label>
+                                                <label><input type="checkbox" value="liver_disease"> Liver Disease</label>
+                                            </div>
+                                            
+                                            <!-- Autoimmune -->
+                                            <div class="disease-category">
+                                                <h4>Autoimmune</h4>
+                                                <label><input type="checkbox" value="lupus"> Lupus</label>
+                                                <label><input type="checkbox" value="psoriasis"> Psoriasis</label>
+                                                <label><input type="checkbox" value="celiac"> Celiac Disease</label>
+                                                <label><input type="checkbox" value="hashimotos"> Hashimoto's Disease</label>
+                                            </div>
+                                            
+                                            <!-- Cancer -->
+                                            <div class="disease-category">
+                                                <h4>Cancer History</h4>
+                                                <label><input type="checkbox" value="cancer_breast"> Breast Cancer</label>
+                                                <label><input type="checkbox" value="cancer_prostate"> Prostate Cancer</label>
+                                                <label><input type="checkbox" value="cancer_lung"> Lung Cancer</label>
+                                                <label><input type="checkbox" value="cancer_colon"> Colon Cancer</label>
+                                                <label><input type="checkbox" value="cancer_skin"> Skin Cancer</label>
+                                                <label><input type="checkbox" value="cancer_other"> Other Cancer</label>
+                                            </div>
+                                            
+                                            <!-- Other -->
+                                            <div class="disease-category">
+                                                <h4>Other Conditions</h4>
+                                                <label><input type="checkbox" value="kidney_disease"> Kidney Disease</label>
+                                                <label><input type="checkbox" value="anemia"> Anemia</label>
+                                                <label><input type="checkbox" value="chronic_fatigue"> Chronic Fatigue Syndrome</label>
+                                                <label><input type="checkbox" value="allergies_severe"> Severe Allergies</label>
+                                                <label><input type="checkbox" value="none"> None of the above</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="existing_diseases" name="existing_diseases" value="none">
+                                <span class="input-help">Select all conditions that apply to you (optional)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn-secondary" onclick="previousStep()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button type="button" class="btn-primary" onclick="nextStep()">
+                                <i class="fas fa-magic"></i>
+                                Get My Inner Age
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section" style="display: none;">
+                <h2>🎯 Your Inner Age Results</h2>
+                
+                <div class="result-card main-result">
+                    <div class="result-main">
+                        <div class="age-display">
+                            <span class="age-label">Your Inner Age:</span>
+                            <span id="inner-age" class="age-value">--</span>
+                            <span class="age-unit">years</span>
+                        </div>
+                        
+                        <div class="age-comparison">
+                            <span>Actual Age: <strong id="actual-age-display">--</strong></span>
+                            <span>Difference: <strong id="age-difference" class="difference">--</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="health-status">
+                        <div id="health-status-badge" class="status-badge">
+                            <span id="health-status-text">--</span>
+                        </div>
+                        <p id="status-message" class="status-message">--</p>
+                    </div>
+                </div>
+
+                <!-- Feature Importance Section -->
+                <div class="result-card feature-importance-card">
+                    <h3><i class="fas fa-chart-bar"></i> What Affects Your Inner Age Most</h3>
+                    <div id="feature-importance" class="feature-importance">
+                        <!-- Feature importance items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Improvement Suggestions Section -->
+                <div class="result-card suggestions-card">
+                    <h3><i class="fas fa-lightbulb"></i> Personalized Improvement Plan</h3>
+                    <p class="suggestions-intro">Based on your responses, here are targeted improvements that could reduce your inner age:</p>
+                    <div id="improvement-suggestions" class="improvement-suggestions">
+                        <!-- Suggestions will be populated here -->
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button onclick="downloadReport()" class="primary-btn">📄 Download PDF Report</button>
+                    <button onclick="resetForm()" class="secondary-btn">📝 Take Test Again</button>
+                    <button onclick="shareResults()" class="secondary-btn">📱 Share Results</button>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loading-section" class="loading-section" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your lifestyle data...</p>
+            </div>
+
+            <!-- Error Section -->
+            <div id="error-section" class="error-section" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <h3>Oops! Something went wrong</h3>
+                <p id="error-message">Please try again later.</p>
+                <button onclick="hideError()" class="secondary-btn">Try Again</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>
+                <strong>Disclaimer:</strong> This tool is for educational purposes only and should not replace professional medical advice. 
+                Always consult with healthcare professionals for medical decisions.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Custom BMI Calculator Modal -->
+    <div id="bmi-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calculator"></i> BMI Calculator</h3>
+                <button class="modal-close" onclick="closeBMIModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="modal-weight">
+                        <i class="fas fa-weight-hanging"></i>
+                        Weight (kg)
+                    </label>
+                    <input type="number" id="modal-weight" min="1" max="500" step="0.1" placeholder="e.g., 70">
+                    <span class="input-help">Enter your weight in kilograms</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="modal-height">
+                        <i class="fas fa-ruler-vertical"></i>
+                        Height (cm)
+                    </label>
+                    <input type="number" id="modal-height" min="50" max="300" step="0.1" placeholder="e.g., 175">
+                    <span class="input-help">Enter your height in centimeters</span>
+                </div>
+                
+                <div id="bmi-result" class="bmi-result" style="display: none;">
+                    <div class="bmi-value">
+                        <span>Your BMI: </span>
+                        <strong id="calculated-bmi">--</strong>
+                    </div>
+                    <div class="bmi-category">
+                        <span id="bmi-category-text">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeBMIModal()">Cancel</button>
+                <button type="button" class="btn-primary" onclick="calculateModalBMI()">Calculate BMI</button>
+                <button type="button" class="btn-success" id="use-bmi-btn" onclick="useBMI()" style="display: none;">Use This BMI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Validation Modal -->
+    <div id="validation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Validation Error</h3>
+                <button class="modal-close" onclick="closeValidationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="validation-message">Please fill in all required fields before continuing.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" onclick="closeValidationModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modern UI State Management
+        let currentStep = 1;
+        const totalSteps = 6;
+        let calculatedBMI = null;
+
+        // Landing page functions
+        function startAssessment() {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('assessment-app').style.display = 'flex';
+            updateProgress();
+        }
+
+        function backToLanding() {
+            document.getElementById('assessment-app').style.display = 'none';
+            document.getElementById('landing-page').style.display = 'block';
+            currentStep = 1;
+            updateProgress();
+        }
+
+        function scrollToAssessment() {
+            document.querySelector('.cta-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDemo() {
+            showValidationError('Demo feature coming soon! 🚀');
+        }
+
+        function learnMore() {
+            document.querySelector('.features-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Step navigation
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    showStep(currentStep);
+                    updateProgress();
+                    updateStepButtons();
+                } else {
+                    // This is the final step, submit the form
+                    submitForm();
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+                updateProgress();
+                updateStepButtons();
+            }
+        }
+
+        function showStep(step) {
+            // Add exiting class to current active step
+            const activeStep = document.querySelector('.form-step.active');
+            if (activeStep) {
+                activeStep.classList.add('exiting');
+                
+                // Wait for exit animation to complete
+                setTimeout(() => {
+                    // Hide all steps
+                    document.querySelectorAll('.form-step').forEach(stepEl => {
+                        stepEl.classList.remove('active', 'exiting');
+                    });
+                    
+                    // Show current step with entrance animation
+                    const currentStepEl = document.querySelector(`[data-step="${step}"]`);
+                    if (currentStepEl) {
+                        currentStepEl.classList.add('active');
+                        
+                        // Animate form inputs
+                        const inputs = currentStepEl.querySelectorAll('.input-group');
+                        inputs.forEach((input, index) => {
+                            input.style.animationDelay = `${index * 0.1}s`;
+                            input.classList.add('animate-in');
+                        });
+                    }
+                }, 200);
+            } else {
+                // First time showing steps
+                const currentStepEl = document.querySelector(`[data-step="${step}"]`);
+                if (currentStepEl) {
+                    currentStepEl.classList.add('active');
+                }
+            }
+        }
+
+        function updateProgress() {
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            
+            const percentage = (currentStep / totalSteps) * 100;
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `Step ${currentStep} of ${totalSteps}`;
+        }
+
+        function updateStepButtons() {
+            const prevBtn = document.querySelector('.btn-secondary');
+            const nextBtn = document.querySelector('.btn-primary');
+            
+            // Show/hide previous button
+            if (currentStep === 1) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'inline-flex';
+            }
+            
+            // Update next button text for final step
+            if (currentStep === totalSteps) {
+                nextBtn.innerHTML = '<i class="fas fa-magic"></i> Get My Inner Age';
+            } else {
+                nextBtn.innerHTML = 'Continue <i class="fas fa-arrow-right"></i>';
+            }
+        }
+
+        function validateCurrentStep() {
+            const currentStepEl = document.querySelector(`[data-step="${currentStep}"]`);
+            const requiredInputs = currentStepEl.querySelectorAll('input[required], select[required]');
+            
+            let isValid = true;
+            let missingFields = [];
+            
+            requiredInputs.forEach(input => {
+                // Skip the hidden existing_diseases field - it's optional now
+                if (input.id === 'existing_diseases' && input.type === 'hidden') {
+                    return;
+                }
+                
+                const label = input.previousElementSibling?.textContent || input.name;
+                
+                if (!input.value.trim()) {
+                    input.classList.add('invalid');
+                    missingFields.push(label);
+                    isValid = false;
+                } else {
+                    input.classList.remove('invalid');
+                    input.classList.add('valid');
+                }
+            });
+            
+            if (!isValid) {
+                const message = `Please complete the following fields:\n• ${missingFields.join('\n• ')}`;
+                showValidationError(message);
+            }
+            
+            return isValid;
+        }
+
+        // Custom BMI Calculator Modal
+        function calculateBMI() {
+            showBMIModal();
+        }
+
+        function showBMIModal() {
+            const modal = document.getElementById('bmi-modal');
+            modal.style.display = 'block';
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Clear previous values and ensure inputs are visible
+            const weightInput = document.getElementById('modal-weight');
+            const heightInput = document.getElementById('modal-height');
+            
+            console.log('Weight input:', weightInput);
+            console.log('Height input:', heightInput);
+            
+            if (weightInput) {
+                weightInput.value = '';
+                weightInput.style.display = 'block';
+                console.log('Weight input cleared and shown');
+            }
+            if (heightInput) {
+                heightInput.value = '';
+                heightInput.style.display = 'block';
+                console.log('Height input cleared and shown');
+            }
+            
+            document.getElementById('bmi-result').style.display = 'none';
+            document.getElementById('use-bmi-btn').style.display = 'none';
+            
+            // Focus on first input after modal opens
+            setTimeout(() => {
+                if (weightInput) {
+                    weightInput.focus();
+                    console.log('Focused on weight input');
+                }
+            }, 200);
+        }
+
+        function closeBMIModal() {
+            const modal = document.getElementById('bmi-modal');
+            modal.style.display = 'none';
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function calculateModalBMI() {
+            const weight = parseFloat(document.getElementById('modal-weight').value);
+            const heightCm = parseFloat(document.getElementById('modal-height').value);
+            
+            if (!weight || !heightCm) {
+                showValidationError('Please enter both weight and height.');
+                return;
+            }
+            
+            if (weight <= 0 || weight > 500) {
+                showValidationError('Please enter a valid weight between 1 and 500 kg.');
+                return;
+            }
+            
+            if (heightCm <= 50 || heightCm > 300) {
+                showValidationError('Please enter a valid height between 50 and 300 cm.');
+                return;
+            }
+            
+            // Convert height to meters and calculate BMI
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            
+            // Determine BMI category
+            let category = '';
+            let categoryClass = '';
+            
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                categoryClass = 'underweight';
+            } else if (bmi < 25) {
+                category = 'Normal Weight';
+                categoryClass = 'normal';
+            } else if (bmi < 30) {
+                category = 'Overweight';
+                categoryClass = 'overweight';
+            } else {
+                category = 'Obese';
+                categoryClass = 'obese';
+            }
+            
+            // Display result
+            document.getElementById('calculated-bmi').textContent = bmi;
+            document.getElementById('bmi-category-text').textContent = category;
+            document.getElementById('bmi-result').style.display = 'block';
+            document.getElementById('use-bmi-btn').style.display = 'inline-block';
+            
+            calculatedBMI = bmi;
+        }
+
+        function useBMI() {
+            if (calculatedBMI) {
+                document.getElementById('bmi').value = calculatedBMI;
+                document.getElementById('bmi').classList.add('valid');
+                closeBMIModal();
+            }
+        }
+
+        // Custom Validation Modal
+        function showValidationError(message) {
+            document.getElementById('validation-message').textContent = message;
+            document.getElementById('validation-modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeValidationModal() {
+            document.getElementById('validation-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Disease Multi-Select Functions
+        let selectedDiseases = ['none'];
+
+        function toggleDiseaseDropdown() {
+            const dropdown = document.getElementById('disease-dropdown');
+            const header = document.querySelector('.multi-select-header');
+            
+            if (dropdown.style.display === 'none' || !dropdown.style.display) {
+                dropdown.style.display = 'block';
+                header.classList.add('active');
+            } else {
+                dropdown.style.display = 'none';
+                header.classList.remove('active');
+            }
+        }
+
+        function filterDiseases() {
+            const searchTerm = document.getElementById('disease-search').value.toLowerCase();
+            const categories = document.querySelectorAll('.disease-category');
+            
+            categories.forEach(category => {
+                const labels = category.querySelectorAll('label');
+                let hasVisibleItems = false;
+                
+                labels.forEach(label => {
+                    const text = label.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        label.style.display = 'flex';
+                        hasVisibleItems = true;
+                    } else {
+                        label.style.display = 'none';
+                    }
+                });
+                
+                // Hide category if no items match
+                category.style.display = hasVisibleItems ? 'block' : 'none';
+            });
+        }
+
+        function updateDiseaseSelection() {
+            const checkboxes = document.querySelectorAll('.disease-category input[type="checkbox"]');
+            const noneCheckbox = document.querySelector('input[value="none"]');
+            selectedDiseases = [];
+            
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    if (checkbox.value === 'none') {
+                        // If "none" is selected, uncheck all others
+                        checkboxes.forEach(cb => {
+                            if (cb.value !== 'none') {
+                                cb.checked = false;
+                                cb.parentElement.classList.remove('selected');
+                            }
+                        });
+                        selectedDiseases = ['none'];
+                    } else {
+                        // If any disease is selected, uncheck "none"
+                        if (noneCheckbox) {
+                            noneCheckbox.checked = false;
+                            noneCheckbox.parentElement.classList.remove('selected');
+                        }
+                        selectedDiseases.push(checkbox.value);
+                    }
+                    checkbox.parentElement.classList.add('selected');
+                } else {
+                    checkbox.parentElement.classList.remove('selected');
+                }
+            });
+            
+            // Update display and hidden input
+            updateDiseaseDisplay();
+            document.getElementById('existing_diseases').value = selectedDiseases.join(',');
+        }
+
+        function updateDiseaseDisplay() {
+            const displayElement = document.getElementById('disease-display');
+            const header = document.querySelector('.multi-select-header');
+            
+            // Remove existing tags
+            const existingTags = header.querySelector('.selected-diseases');
+            if (existingTags) {
+                existingTags.remove();
+            }
+            
+            if (selectedDiseases.length === 0) {
+                displayElement.textContent = 'Select conditions (if any)';
+                return;
+            }
+            
+            if (selectedDiseases.includes('none')) {
+                displayElement.textContent = 'No chronic conditions';
+                return;
+            }
+            
+            if (selectedDiseases.length <= 3) {
+                displayElement.textContent = selectedDiseases.join(', ').replace(/_/g, ' ');
+            } else {
+                displayElement.textContent = `${selectedDiseases.length} conditions selected`;
+            }
+            
+            // Add tags for selected diseases
+            const tagsContainer = document.createElement('div');
+            tagsContainer.className = 'selected-diseases';
+            
+            selectedDiseases.slice(0, 3).forEach(disease => {
+                const tag = document.createElement('span');
+                tag.className = 'disease-tag';
+                tag.innerHTML = `${disease.replace(/_/g, ' ')} <span class="remove" onclick="removeDisease('${disease}')">&times;</span>`;
+                tagsContainer.appendChild(tag);
+            });
+            
+            if (selectedDiseases.length > 3) {
+                const moreTag = document.createElement('span');
+                moreTag.className = 'disease-tag';
+                moreTag.textContent = `+${selectedDiseases.length - 3} more`;
+                tagsContainer.appendChild(moreTag);
+            }
+            
+            header.appendChild(tagsContainer);
+        }
+
+        function removeDisease(diseaseValue) {
+            const checkbox = document.querySelector(`input[value="${diseaseValue}"]`);
+            if (checkbox) {
+                checkbox.checked = false;
+                updateDiseaseSelection();
+            }
+        }
+
+        // Form submission handler
+        function submitForm() {
+            // Final validation of all steps
+            let allValid = true;
+            for (let step = 1; step <= totalSteps; step++) {
+                const stepEl = document.querySelector(`[data-step="${step}"]`);
+                const requiredInputs = stepEl.querySelectorAll('input[required], select[required]');
+                
+                requiredInputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.classList.add('invalid');
+                        allValid = false;
+                    }
+                });
+            }
+            
+            if (!allValid) {
+                showValidationError('Please complete all required fields in all steps before submitting.');
+                return;
+            }
+            
+            // Add loading state to submit button
+            const submitBtn = document.querySelector('.btn-primary');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            submitBtn.disabled = true;
+            
+            // Update the existing_diseases field before collecting form data
+            const selectedDiseases = Array.from(document.querySelectorAll('.disease-option.selected')).map(el => el.dataset.disease);
+            document.getElementById('existing_diseases').value = selectedDiseases.length > 0 ? selectedDiseases.join(',') : 'none';
+            
+            const formData = new FormData(document.getElementById('prediction-form'));
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (['actual_age', 'sleep_hours', 'bmi', 'screen_time', 'water_intake'].includes(key)) {
+                    data[key] = parseFloat(value);
+                } else if (['diet_quality', 'stress_level', 'mental_health'].includes(key)) {
+                    data[key] = parseInt(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Debug: Log form data collection
+            console.log('Selected diseases:', selectedDiseases);
+            console.log('Existing diseases field value:', document.getElementById('existing_diseases').value);
+            
+            console.log('Submitting data:', data);
+            showLoading();
+            
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                hideLoading();
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                if (result.success) {
+                    // Store data for report generation
+                    lastPredictionResult = result;
+                    lastUserData = data;
+                    
+                    displayResults(result);
+                } else {
+                    showError(result.error);
+                }
+            })
+            .catch(error => {
+                hideLoading();
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                showError('Network error. Please check your connection and try again.');
+                console.error('Error:', error);
+            });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth animations on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Initialize form validation
+            document.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('change', validateInput);
+                input.addEventListener('blur', validateInput);
+            });
+        });
+
+        function validateInput(event) {
+            const input = event.target;
+            const value = input.value;
+            
+            input.classList.remove('valid', 'invalid');
+            
+            if (input.hasAttribute('required') && !value) {
+                input.classList.add('invalid');
+                return;
+            }
+            
+            if (input.type === 'number') {
+                const min = parseFloat(input.getAttribute('min'));
+                const max = parseFloat(input.getAttribute('max'));
+                const numValue = parseFloat(value);
+                
+                if (isNaN(numValue) || numValue < min || numValue > max) {
+                    input.classList.add('invalid');
+                    return;
+                }
+            }
+            
+            input.classList.add('valid');
+        }
+
+        // Prevent default form submission and handle via step navigation
+        document.getElementById('prediction-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form submission is handled by the step navigation system
+            return false;
+        });
+
+        function showLoading() {
+            document.getElementById('loading-section').style.display = 'block';
+            document.getElementById('results-section').style.display = 'none';
+            document.getElementById('error-section').style.display = 'none';
+            
+            // Scroll to loading section
+            document.getElementById('loading-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-section').style.display = 'none';
+        }
+
+        function displayResults(result) {
+            // Update result displays
+            document.getElementById('inner-age').textContent = result.predicted_inner_age;
+            document.getElementById('actual-age-display').textContent = result.actual_age;
+            
+            const difference = result.age_difference;
+            const differenceElement = document.getElementById('age-difference');
+            
+            if (difference > 0) {
+                differenceElement.textContent = `+${difference} years older`;
+                differenceElement.className = 'difference older';
+            } else if (difference < 0) {
+                differenceElement.textContent = `${Math.abs(difference)} years younger`;
+                differenceElement.className = 'difference younger';
+            } else {
+                differenceElement.textContent = 'Same as actual age';
+                differenceElement.className = 'difference same';
+            }
+            
+            // Update health status
+            const statusBadge = document.getElementById('health-status-badge');
+            const statusText = document.getElementById('health-status-text');
+            const statusMessage = document.getElementById('status-message');
+            
+            statusText.textContent = result.health_status;
+            statusMessage.textContent = result.status_message;
+            
+            // Set status badge color based on health status
+            statusBadge.className = 'status-badge ' + result.health_status.toLowerCase().replace(' ', '-');
+            
+            // Display feature importance
+            displayFeatureImportance(result.feature_importance || []);
+            
+            // Display improvement suggestions
+            displayImprovementSuggestions(result.improvement_suggestions || []);
+            
+            // Show results section with animation
+            const resultsSection = document.getElementById('results-section');
+            resultsSection.style.display = 'block';
+            resultsSection.classList.add('fade-in');
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function displayFeatureImportance(features) {
+            const container = document.getElementById('feature-importance');
+            container.innerHTML = '';
+            
+            if (!features || features.length === 0) {
+                container.innerHTML = '<p>Feature importance data not available.</p>';
+                return;
+            }
+            
+            features.forEach((feature, index) => {
+                const item = document.createElement('div');
+                item.className = 'importance-item';
+                item.style.animationDelay = `${index * 0.1}s`;
+                
+                const percentage = Math.round(feature.importance * 100);
+                
+                item.innerHTML = `
+                    <div class="importance-header">
+                        <span class="feature-name">${feature.name}</span>
+                        <span class="importance-value">${percentage}%</span>
+                    </div>
+                    <div class="importance-bar">
+                        <div class="importance-fill ${feature.impact}" style="width: ${percentage}%"></div>
+                    </div>
+                `;
+                
+                container.appendChild(item);
+            });
+        }
+
+        function displayImprovementSuggestions(suggestions) {
+            const container = document.getElementById('improvement-suggestions');
+            container.innerHTML = '';
+            
+            if (!suggestions || suggestions.length === 0) {
+                container.innerHTML = '<p>No specific improvements identified. Keep up your healthy lifestyle!</p>';
+                return;
+            }
+            
+            suggestions.forEach((suggestion, index) => {
+                const item = document.createElement('div');
+                item.className = `suggestion-item priority-${suggestion.priority}`;
+                item.style.animationDelay = `${index * 0.15}s`;
+                
+                const improvement = suggestion.potential_improvement;
+                const impactText = improvement > 2 ? 'High Impact' : improvement > 1 ? 'Medium Impact' : 'Low Impact';
+                
+                item.innerHTML = `
+                    <div class="suggestion-header">
+                        <span class="suggestion-icon">${suggestion.icon}</span>
+                        <div class="suggestion-content">
+                            <h4>${suggestion.category}</h4>
+                            <p>${suggestion.suggestion}</p>
+                        </div>
+                        <div class="suggestion-impact">
+                            <span class="impact-value">-${improvement} years</span>
+                            <span class="impact-label">${impactText}</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(item);
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('error-message').textContent = message;
+            document.getElementById('error-section').style.display = 'block';
+            document.getElementById('error-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideError() {
+            document.getElementById('error-section').style.display = 'none';
+        }
+
+        function resetForm() {
+            // Reset form
+            document.getElementById('prediction-form').reset();
+            
+            // Hide results section
+            document.getElementById('results-section').style.display = 'none';
+            
+            // Scroll to top of form
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function shareResults() {
+            const innerAge = document.getElementById('inner-age').textContent;
+            const actualAge = document.getElementById('actual-age-display').textContent;
+            const healthStatus = document.getElementById('health-status-text').textContent;
+            
+            const shareText = `I just discovered my Inner Age! 🧬\n\nActual Age: ${actualAge}\nInner Age: ${innerAge}\nHealth Status: ${healthStatus}\n\nFind out yours at: ${window.location.href}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Inner Age Results',
+                    text: shareText
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Results copied to clipboard! You can now paste and share them.');
+                }).catch(() => {
+                    alert('Unable to copy to clipboard. Please manually copy your results.');
+                });
+            }
+        }
+
+        // Global variables to store results data
+        let lastPredictionResult = null;
+        let lastUserData = null;
+
+        function downloadReport() {
+            if (!lastPredictionResult || !lastUserData) {
+                showValidationError('No report data available. Please complete the assessment first.');
+                return;
+            }
+
+            // Show loading state
+            const downloadBtn = document.querySelector('.result-actions .primary-btn');
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Report...';
+            downloadBtn.disabled = true;
+
+            // Prepare report data
+            const reportData = {
+                prediction_data: lastPredictionResult,
+                user_data: lastUserData
+            };
+
+            // Send request to generate PDF
+            fetch('/download-report', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(reportData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to generate report');
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                // Create download link
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = `Inner_Age_Report_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.pdf`;
+                
+                document.body.appendChild(a);
+                a.click();
+                
+                // Cleanup
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                // Show success message
+                showValidationError('✅ Report downloaded successfully! Check your Downloads folder.');
+            })
+            .catch(error => {
+                console.error('Error downloading report:', error);
+                showValidationError('❌ Failed to generate report. Please try again.');
+            })
+            .finally(() => {
+                // Restore button state
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            });
+        }
+
+        // Real-time input validation
+        function validateInput(event) {
+            const input = event.target;
+            const value = input.value;
+            
+            // Remove previous validation classes
+            input.classList.remove('valid', 'invalid');
+            
+            if (input.hasAttribute('required') && !value) {
+                input.classList.add('invalid');
+                return;
+            }
+            
+            // Type-specific validation
+            if (input.type === 'number') {
+                const min = parseFloat(input.getAttribute('min'));
+                const max = parseFloat(input.getAttribute('max'));
+                const numValue = parseFloat(value);
+                
+                if (isNaN(numValue) || numValue < min || numValue > max) {
+                    input.classList.add('invalid');
+                    return;
+                }
+            }
+            
+            input.classList.add('valid');
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize step navigation
+            updateProgress();
+            updateStepButtons();
+            
+            // Initialize disease selection
+            const noneCheckbox = document.querySelector('input[value="none"]');
+            if (noneCheckbox) {
+                noneCheckbox.checked = true;
+                noneCheckbox.parentElement.classList.add('selected');
+            }
+            updateDiseaseDisplay();
+            
+            // Animate first step inputs on load
+            setTimeout(() => {
+                const firstStepInputs = document.querySelectorAll('[data-step="1"] .input-group');
+                firstStepInputs.forEach((input, index) => {
+                    setTimeout(() => {
+                        input.classList.add('animate-in');
+                    }, index * 100);
+                });
+            }, 300);
+            
+            // Add real-time validation to all inputs
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', validateInput);
+                input.addEventListener('blur', validateInput);
+                
+                // Add focus animations
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                });
+            });
+            
+            // Add event listeners for disease checkboxes
+            const diseaseCheckboxes = document.querySelectorAll('.disease-category input[type="checkbox"]');
+            diseaseCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateDiseaseSelection);
+            });
+            
+            // Close disease dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const container = document.querySelector('.multi-select-container');
+                if (!container.contains(event.target)) {
+                    document.getElementById('disease-dropdown').style.display = 'none';
+                    document.querySelector('.multi-select-header').classList.remove('active');
+                }
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', function(event) {
+                const bmiModal = document.getElementById('bmi-modal');
+                const validationModal = document.getElementById('validation-modal');
+                
+                if (event.target === bmiModal) {
+                    closeBMIModal();
+                }
+                if (event.target === validationModal) {
+                    closeValidationModal();
+                }
+            });
+
+            // Add smooth animations on scroll for feature cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Observe result cards for scroll animations
+            document.querySelectorAll('.result-card, .importance-item, .suggestion-item').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
